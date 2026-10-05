@@ -2,11 +2,31 @@
 #include <vector>
 #include <string>
 
+#include "Card.h"
+#include "Tree.h"
+
 using namespace std;
+
+vector<Tree> input_trees();
 
 int main()
 {
-    vector<string> trees;
+    vector<Tree> trees = input_trees();
+
+    cout << "\nYou have entered the following trees:\n";
+    
+    for (Tree& tree : trees)
+    {
+        cout << tree.get_name() << endl;
+    }
+
+    
+    return 0;
+}
+
+vector<Tree> input_trees()
+{
+    vector<Tree> trees;
     int input_type = 0;
 
     cout << "Tree types:\n"
@@ -27,45 +47,38 @@ int main()
         switch(input_type)
         {
             case 1: 
-            trees.push_back("Linden");
+            trees.push_back(Tree(CardCategory::TREE, Species::LINDEN, "Linden"));
             break;
 
             case 2: 
-            trees.push_back("Oak");
+            trees.push_back(Tree(CardCategory::TREE, Species::OAK, "Oak"));
             break;
 
             case 3: 
-            trees.push_back("Silver Fir");
+            trees.push_back(Tree(CardCategory::TREE, Species::SILVER_FIR, "Silver Fir"));
             break;
 
             case 4: 
-            trees.push_back("Birch");
+            trees.push_back(Tree(CardCategory::TREE, Species::BIRCH, "Birch"));
             break;
 
             case 5:
-            trees.push_back("Beech");
+            trees.push_back(Tree(CardCategory::TREE, Species::BEECH, "Beech"));
             break;
 
             case 6:
-            trees.push_back("Sycamore");
+            trees.push_back(Tree(CardCategory::TREE, Species::SYCAMORE, "Sycamore"));
             break;
 
             case 7:
-            trees.push_back("Douglas Fir");
+            trees.push_back(Tree(CardCategory::TREE, Species::DOUGLAS_FIR, "Douglas Fir"));
             break;
 
             case 8:
-            trees.push_back("Horse Chestnut");
+            trees.push_back(Tree(CardCategory::TREE, Species::HORSE_CHESTNUT, "Horse Chestnut"));
             break;
         }
     }
 
-    cout << "\nYou have entered the following trees:\n";
-    for (int i = 0; i < trees.size(); i++)
-    {
-        cout << trees[i] << "\n";
-    }
-
-    
-    return 0;
+    return trees;
 }
