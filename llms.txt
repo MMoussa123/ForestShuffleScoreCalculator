@@ -1,0 +1,27 @@
+# Forest Shuffle Score Calculator
+
+> A free website that calculates the final scores for the board game Forest Shuffle (original base game) for 1 to 5 players. Players rebuild each forest on screen and the site adds up every card, the cave, and announces the winner.
+
+URL: https://mmoussa123.github.io/ForestShuffleScoreCalculator/
+
+## What it does
+
+- Choose 1 to 5 players and enter their names.
+- For each player, add trees, then place animal, plant, insect, amphibian and mushroom cards on the top, bottom, left or right of each tree, by drag and drop or tap-to-place. Cards that legally share a position can be stacked.
+- Enter the number of cards in each player's cave (1 point per card).
+- Shows each player's total score and the winner, including ties. Each score expands into tree, animal and cave subtotals and a card-by-card breakdown.
+- Players can go back and fix a forest after seeing the results.
+
+## Scoring details
+
+- Covers every card in the Forest Shuffle base game. Expansions are not included.
+- Linden and Great Spotted Woodpecker compare all players' forests, as in the rules.
+- Roe Deer asks how many cards in the forest share its tree symbol and scores 3 points per card.
+- Violet Carpenter Bee makes its tree count as one extra tree of that species.
+- The scoring engine is written in C++ and compiled to WebAssembly, so it runs entirely in the browser. Nothing is uploaded or stored.
+
+## Good for
+
+- Ending a Forest Shuffle game quickly without counting by hand.
+- Checking a score or settling a disagreement about how a card scores.
+- Works on phones, tablets and computers. Free, no account needed.
