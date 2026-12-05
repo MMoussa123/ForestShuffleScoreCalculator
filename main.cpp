@@ -1,84 +1,69 @@
-#include <iostream>
-#include <vector>
-#include <string>
 
-#include "Card.h"
-#include "Tree.h"
+#include "Game.h"
+#include "CardFactory.h"
+#include "ScoreCalculator.h"
+#include "InputHandler.h"
+#include <iostream>
+#include <exception>
 
 using namespace std;
 
-vector<Tree> input_trees();
-
 int main()
 {
-    vector<Tree> trees = input_trees();
+    cout << "=================================\n";
+    cout << "      FOREST SHUFFLE SCORER\n";
+    cout << "=================================\n";
 
-    cout << "\nYou have entered the following trees:\n";
-    
-    for (Tree& tree : trees)
+    try
     {
-        cout << tree.get_name() << endl;
-    }
-
-    
-    return 0;
-}
-
-vector<Tree> input_trees()
-{
-    vector<Tree> trees;
-    int input_type = 0;
-
-    cout << "Tree types:\n"
-            "1. Linden\n"
-            "2. Oak\n"
-            "3. Silver Fir\n"
-            "4. Birch\n"
-            "5. Beech\n"
-            "6. Sycamore\n"
-            "7. Douglas Fir\n"
-            "8. Horse Chestnut\n";
-    
-    while (input_type != -1)
-    {
-        cout <<"Please enter the type of tree you wish to enter (-1 to exit): ";
-        cin >> input_type;
-
-        switch(input_type)
+        while (true)
         {
-            case 1: 
-            trees.push_back(Tree(CardCategory::TREE, Species::LINDEN, "Linden"));
-            break;
+            // Initialize a new game.
+            Game game;
+            InputHandler input;
+            ScoreCalculator calculator;
 
-            case 2: 
-            trees.push_back(Tree(CardCategory::TREE, Species::OAK, "Oak"));
-            break;
+            // Register all players.
+            input.inputPlayers(game);
 
-            case 3: 
-            trees.push_back(Tree(CardCategory::TREE, Species::SILVER_FIR, "Silver Fir"));
-            break;
+            // Initialize the card database.
+            CardFactory factory(game.getForests());
 
-            case 4: 
-            trees.push_back(Tree(CardCategory::TREE, Species::BIRCH, "Birch"));
-            break;
+            // Enter each player's forest.
+            for (int i = 0; i < game.getPlayerCount(); ++i)
+            {
+                cout << "\n=================================\n";
+                cout << game.getPlayer(i).name << "'s Forest\n";
+                cout << "=================================\n";
 
-            case 5:
-            trees.push_back(Tree(CardCategory::TREE, Species::BEECH, "Beech"));
-            break;
+                input.inputForest(game.getForest(i), factory);
+            }
 
-            case 6:
-            trees.push_back(Tree(CardCategory::TREE, Species::SYCAMORE, "Sycamore"));
-            break;
+            // Calculate and display the final results.
+            input.displayResults(game, calculator);
 
-            case 7:
-            trees.push_back(Tree(CardCategory::TREE, Species::DOUGLAS_FIR, "Douglas Fir"));
-            break;
+            // Ask whether to start another game.
+            cout << "\nWould you like to score another game?\n";
+            cout << "1. Yes\n";
+            cout << "2. No\n";
+            cout << "Selection: ";
 
-            case 8:
-            trees.push_back(Tree(CardCategory::TREE, Species::HORSE_CHESTNUT, "Horse Chestnut"));
-            break;
+            if (input.getValidInput(1, 2) == 2)
+            {
+                break;
+            }
+
+            cout << "\n========== NEW GAME ==========\n\n";
         }
     }
+    
+    catch (const exception& e)
+    {
+        cerr << "\nError: " << e.what() << endl;
+        return 1;
+    }
 
-    return trees;
+    cout << "\nThank you for using Forest Shuffle Scorer!\n";
+
+    return 0;
 }
