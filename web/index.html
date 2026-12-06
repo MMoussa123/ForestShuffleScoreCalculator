@@ -9,9 +9,76 @@
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>Forest Shuffle Score Calculator</title>
     <meta name="google-site-verification" content="zlM22zT15myLPf7antKTupfQypRDMY7yDnHrWNF0-pQ" />
+
+    <!-- Search results -->
+    <meta name="description" content="Free Forest Shuffle score calculator for 1 to 5 players. Rebuild each forest by dragging tree, animal and plant cards into place, add the cave, and get every player's final score and the winner instantly." />
+    <link rel="canonical" href="https://mmoussa123.github.io/ForestShuffleScoreCalculator/" />
+
+    <!-- Link previews (Reddit, Discord, iMessage, Facebook, X...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Forest Shuffle Score Calculator" />
+    <meta property="og:title" content="Forest Shuffle Score Calculator" />
+    <meta property="og:description" content="Score a Forest Shuffle game for 1 to 5 players in minutes. Drag in your trees and animals, add your cave, and see the winner." />
+    <meta property="og:url" content="https://mmoussa123.github.io/ForestShuffleScoreCalculator/" />
+    <meta property="og:image" content="https://mmoussa123.github.io/ForestShuffleScoreCalculator/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Forest Shuffle Score Calculator home screen" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tells Google this page is a free web app -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Forest Shuffle Score Calculator",
+        "url": "https://mmoussa123.github.io/ForestShuffleScoreCalculator/",
+        "description": "Free score calculator for the board game Forest Shuffle (base game). Supports 1 to 5 players, trees, attached cards in all four positions, cave cards, ties, and a card-by-card score breakdown.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any (runs in a web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Score 1 to 5 players",
+          "Drag and drop trees and animal cards",
+          "Cards can share a position on a tree",
+          "Cave scoring (1 point per card)",
+          "Winner and tie detection",
+          "Card-by-card score breakdown"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      The app replaces everything inside #root when it starts.
+      This text is what search engines and AI crawlers that don't run JavaScript see.
+    -->
+    <div id="root">
+      <main style="max-width: 640px; margin: 0 auto; padding: 48px 20px; font-family: 'Fredoka', 'Comic Sans MS', system-ui, sans-serif; color: #34463a; line-height: 1.5">
+        <h1 style="color: #2f5d3e">🌳 Forest Shuffle Score Calculator</h1>
+        <p>
+          A free website that adds up the final scores for the board game <strong>Forest Shuffle</strong>, so nobody has to
+          count by hand. It works on phones, tablets and computers.
+        </p>
+        <h2>How it works</h2>
+        <ol>
+          <li>Choose the number of players (1 to 5) and enter their names.</li>
+          <li>For each player, add their trees, then drag animal and plant cards to the top, bottom, left or right of each tree. Cards that share a spot can be stacked.</li>
+          <li>Enter how many cards are in the player's cave (each one is worth 1 point).</li>
+          <li>See every player's total and the winner, including ties. Tap a score to see trees, animals and cave separately, plus a card-by-card breakdown.</li>
+        </ol>
+        <h2>What it scores</h2>
+        <ul>
+          <li>All tree, animal, plant, insect and mushroom cards from the original Forest Shuffle base game (expansions are not included).</li>
+          <li>Special cards such as Roe Deer, Violet Carpenter Bee, Linden and Great Spotted Woodpecker, which compare forests between players.</li>
+          <li>Cave cards: 1 point each.</li>
+        </ul>
+        <p>The scoring engine is written in C++ and runs directly in your browser. Nothing is uploaded or stored.</p>
+        <noscript><p><strong>Please turn on JavaScript to use the calculator.</strong></p></noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
