@@ -88,6 +88,14 @@ describe('scores match Tests.cpp', () => {
       ]),
     ]);
     expect(r.players[0].trees[0]).toEqual({ score: 4, attached: [10, 3, 15] });
+    expect(r.players[0].trees[1].score).toBe(0); // the set is scored once, on the first chestnut
+  });
+
+  it('Horse Chestnuts score once as a set', async () => {
+    const seven = await scoreGame([forest(Array.from({ length: 7 }, () => ['Horse Chestnut', []]))]);
+    expect(seven.players[0].treeScore).toBe(49);
+    const withBee = await scoreGame([forest([['Horse Chestnut', []], ['Horse Chestnut', [['Violet Carpenter Bee', 'bottom']]]])]);
+    expect(withBee.players[0].treeScore).toBe(9);
   });
 });
 
