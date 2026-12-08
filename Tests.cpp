@@ -151,6 +151,31 @@ int main() {
         f.attach(t2,S::FIRE_SALAMANDER,"right");
         check("Salamander lookup", f.score(salamander), 15);
     }
+    // Horse Chestnuts score as one set: the whole forest's total, not per tree.
+    {
+        auto chestnutTotal = [](int chestnuts, bool bee) {
+            Fixture f;
+            std::vector<Tree*> trees;
+            for (int i = 0; i < chestnuts; ++i) trees.push_back(f.tree(S::HORSE_CHESTNUT));
+            if (bee) f.attach(trees.back(), S::VIOLET_CARPENTER_BEE, "bottom");
+            int total = 0;
+            for (auto* t : trees) total += f.score(t);
+            return total;
+        };
+        check("Chestnut set of 1", chestnutTotal(1, false), 1);
+        check("Chestnut set of 2", chestnutTotal(2, false), 4);
+        check("Chestnut set of 7", chestnutTotal(7, false), 49);
+        check("Chestnut set of 8 caps at 49", chestnutTotal(8, false), 49);
+        check("Chestnut set of 2 + bee", chestnutTotal(2, true), 9);
+        check("Chestnut set of 6 + bee", chestnutTotal(6, true), 49);
+
+        Fixture f;
+        auto* first = f.tree(S::HORSE_CHESTNUT);
+        f.tree(S::BIRCH);
+        auto* second = f.tree(S::HORSE_CHESTNUT);
+        check("Chestnut set on first tree", f.score(first), 4);
+        check("Chestnut other trees score 0", f.score(second), 0);
+    }
     std::cout << "\n" << passed << " passed, " << failed << " failed\n";
     std::cout << "Set aggregation and remaining species scoring require further verification.\n";
     return failed == 0 ? 0 : 1;
